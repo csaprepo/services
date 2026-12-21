@@ -1,18 +1,6 @@
 # CSAP Services
 
-[KISA CSAP 인증서 발급현황](https://isms-p.or.kr/sttus/vrtl/selectVrtlCrtfctList.do)의 공개 목록을 정규화한 JSON·CSV와 수집기를 제공합니다.
-
-## 실행
-
-Python 외부 패키지는 필요하지 않습니다. 전송에는 시스템 `curl`을 우선 사용하고, 없으면 Python 표준 라이브러리로 대체합니다. 저장소 루트에서 실행하세요.
-
-```powershell
-python .\collect_services.py
-python .\collect_services.py --year 2026
-python .\collect_services.py --search-option 1 --keyword "업체명"
-```
-
-기본 실행은 페이지 사이에 1초 대기하고, 전체 페이지의 화면 건수와 실제 수집 건수가 다르면 실패합니다.
+[KISA CSAP 인증서 발급현황](https://isms-p.or.kr/sttus/vrtl/selectVrtlCrtfctList.do)의 공개 목록을 정규화한 데이터 전용 저장소입니다. 이 저장소에는 Python 수집 코드를 포함하지 않습니다.
 
 ## 산출물
 
@@ -22,8 +10,11 @@ python .\collect_services.py --search-option 1 --keyword "업체명"
 
 수집할 때마다 `data/`의 최신 파일을 원자적으로 교체합니다. 별도 스냅샷은 생성하지 않습니다. 서비스 현황은 수집 시점의 공개 정보이므로 인증 유효성은 공식 페이지에서 최종 확인하세요.
 
-## 테스트
+## 데이터 갱신
+
+수집기와 테스트는 같은 상위 폴더의 로컬 운영 디렉터리 `repository-ops`에서 관리합니다. 아래 명령은 결과를 이 저장소의 `data/`에 직접 저장합니다.
 
 ```powershell
-python -m unittest discover -s tests -v
+cd 'C:\Users\admin\myRepo\csapmaster\CSAP Github Repository\repository-ops'
+python .\collect_certified_services.py
 ```
