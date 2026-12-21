@@ -1,0 +1,28 @@
+{
+  "source_url": "https://isms-p.or.kr/sttus/vrtl/selectVrtlCrtfctList.do",
+  "collected_at": "2026-12-21T02:13:31.884858+00:00",
+  "query": {
+    "year": null,
+    "search_option": "0",
+    "keyword": null
+  },
+  "advertised_total": 303,
+  "records_collected": 303,
+  "pages_advertised": 31,
+  "pages_collected": 31,
+  "collector": {
+    "name": "collect_services.py",
+    "version": "1.0.0",
+    "python": "3.14.5"
+  },
+  "outputs": {
+    "services.json": {
+      "bytes": 202574,
+      "sha256": "ef6a11ad0c24df1fa1ba235211f7b5864cc4a566a56c2ffb1fff2d159035aeaa"
+    },
+    "services.csv": {
+      "bytes": 114750,
+      "sha256": "005299f00f6d9e55b8b6de3aca276b223628278ffcd67e5fc7b4c3446d977dfa"
+    }
+  }
+}

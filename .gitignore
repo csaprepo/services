@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.*.tmp
+.venv/
+
+# Official PDF/HWP sources are metadata-only
+*.pdf
+*.PDF
+*.hwp
+*.HWP
