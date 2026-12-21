@@ -19,9 +19,8 @@ python .\collect_services.py --search-option 1 --keyword "업체명"
 - `data/services.json`: 정규화한 전체 목록
 - `data/services.csv`: Excel 호환 UTF-8 CSV
 - `data/provenance.json`: 원본 URL, 조회 조건, 수집 시각, 건수, SHA-256
-- `snapshots/YYYY-MM-DD/`: 실행 일자별 JSON·CSV·출처 메타데이터
 
-원본 HTML까지 보존하려면 `--save-raw`를 사용합니다. 서비스 현황은 수집 시점의 공개 정보이므로 인증 유효성은 공식 페이지에서 최종 확인하세요.
+수집할 때마다 `data/`의 최신 파일을 원자적으로 교체합니다. 별도 스냅샷은 생성하지 않습니다. 서비스 현황은 수집 시점의 공개 정보이므로 인증 유효성은 공식 페이지에서 최종 확인하세요.
 
 ## 테스트
 

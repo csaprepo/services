@@ -31,7 +31,6 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from http.cookiejar import CookieJar
 from pathlib import Path
-from typing import Iterable
 
 
 SOURCE_URL = "https://isms-p.or.kr/sttus/vrtl/selectVrtlCrtfctList.do"
@@ -298,7 +297,7 @@ def collect(
     retries: int,
     delay: float,
     max_pages: int | None = None,
-) -> tuple[list[dict[str, object]], dict[str, object], list[tuple[int, str]]]:
+) -> tuple[list[dict[str, object]], dict[str, object]]:
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
     collected_at = datetime.now(timezone.utc).isoformat()
     first_url = build_url(query, 1)
@@ -309,7 +308,6 @@ def collect(
 
     last_page = min(total_pages, max_pages) if max_pages else total_pages
     records = parse_page(first_document, first_url, collected_at)
-    raw_pages = [(1, first_document)]
     print(f"페이지 1/{last_page}: {len(records)}건", file=sys.stderr, flush=True)
 
     for page in range(2, last_page + 1):
@@ -326,7 +324,6 @@ def collect(
         if not page_records:
             raise ValueError(f"{page}페이지에서 인증현황 행을 찾지 못했습니다.")
         records.extend(page_records)
-        raw_pages.append((page, document))
         print(
             f"페이지 {page}/{last_page}: {len(page_records)}건 (누계 {len(records)}건)",
             file=sys.stderr,
@@ -358,7 +355,7 @@ def collect(
             "python": platform.python_version(),
         },
     }
-    return records, provenance, raw_pages
+    return records, provenance
 
 
 def atomic_write_bytes(path: Path, content: bytes) -> None:
@@ -392,9 +389,6 @@ def write_collection(
     output_dir: Path,
     records: list[dict[str, object]],
     provenance: dict[str, object],
-    raw_pages: Iterable[tuple[int, str]],
-    snapshot: bool,
-    save_raw: bool,
 ) -> None:
     json_bytes, csv_bytes = serialize_outputs(records)
     provenance = dict(provenance)
@@ -414,19 +408,6 @@ def write_collection(
     atomic_write_bytes(output_dir / "services.csv", csv_bytes)
     atomic_write_bytes(output_dir / "provenance.json", provenance_bytes)
 
-    if snapshot:
-        date = str(provenance["collected_at"])[:10]
-        snapshot_dir = output_dir.parent / "snapshots" / date
-        atomic_write_bytes(snapshot_dir / "services.json", json_bytes)
-        atomic_write_bytes(snapshot_dir / "services.csv", csv_bytes)
-        atomic_write_bytes(snapshot_dir / "provenance.json", provenance_bytes)
-        if save_raw:
-            for page, document in raw_pages:
-                atomic_write_bytes(
-                    snapshot_dir / "raw" / f"page-{page:03d}.html",
-                    document.encode("utf-8"),
-                )
-
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     repository = Path(__file__).resolve().parent
@@ -444,8 +425,6 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--retries", type=int, default=4)
     parser.add_argument("--delay", type=float, default=1.0, help="페이지 요청 간 대기(초)")
     parser.add_argument("--max-pages", type=int, default=None, help=argparse.SUPPRESS)
-    parser.add_argument("--no-snapshot", action="store_true")
-    parser.add_argument("--save-raw", action="store_true", help="일자별 스냅샷에 원본 HTML도 보존")
     return parser.parse_args(argv)
 
 
@@ -456,7 +435,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.delay < 0:
         raise SystemExit("--delay는 0 이상이어야 합니다.")
     query = Query(args.year, args.search_option, args.keyword)
-    records, provenance, raw_pages = collect(
+    records, provenance = collect(
         query=query,
         timeout=args.timeout,
         retries=args.retries,
@@ -467,9 +446,6 @@ def main(argv: list[str] | None = None) -> int:
         output_dir=args.output_dir.resolve(),
         records=records,
         provenance=provenance,
-        raw_pages=raw_pages,
-        snapshot=not args.no_snapshot,
-        save_raw=args.save_raw,
     )
     print(
         f"수집 완료: {len(records)}건 / {provenance['pages_collected']}페이지 -> "
