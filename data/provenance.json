@@ -17,12 +17,12 @@
   },
   "outputs": {
     "services.json": {
-      "bytes": 202574,
-      "sha256": "ef6a11ad0c24df1fa1ba235211f7b5864cc4a566a56c2ffb1fff2d159035aeaa"
+      "bytes": 118127,
+      "sha256": "def6bbafaea67825de12e6dcffd17f34bb2ed10d80b3353330cce64e5d561ef9"
     },
     "services.csv": {
-      "bytes": 114750,
-      "sha256": "005299f00f6d9e55b8b6de3aca276b223628278ffcd67e5fc7b4c3446d977dfa"
+      "bytes": 50265,
+      "sha256": "ab77f1767069b0a269f03eab4bb3e31e3d92220ef62b2a408b380eb22d9cb5bb"
     }
   }
 }
