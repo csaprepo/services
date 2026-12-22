@@ -7,6 +7,7 @@
 - `data/services.json`: 정규화한 전체 목록
 - `data/services.csv`: Excel 호환 UTF-8 CSV
 - `data/provenance.json`: 원본 URL, 조회 조건, 수집 시각, 건수, SHA-256
+- [`SOURCES.md`](SOURCES.md): 공식 인증서 발급현황과 수집 데이터의 관계
 
 `services.json`과 `services.csv`에는 서비스 자체 속성만 저장합니다. 원본 URL과 수집 시각 같은 수집 이력은 `provenance.json`에서 별도로 관리합니다.
 
